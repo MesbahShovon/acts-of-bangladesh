@@ -137,25 +137,25 @@
   <script>
     (async function () {
       const repo = 'MesbahShovon/acts-of-bangladesh';
+      const cacheKey = 'aob_total_downloads_v1';
       const btn = document.getElementById('downloadBtn');
       const label = document.getElementById('downloadLabel');
       const verText = document.getElementById('verText');
       const sizeText = document.getElementById('sizeText');
       const dlCount = document.getElementById('dlCount');
 
+      const cached = localStorage.getItem(cacheKey);
+      if (cached !== null) {
+        dlCount.textContent = cached;
+      }
+
       try {
         const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=20`, {
           headers: { Accept: 'application/vnd.github+json' }
         });
-        if (!res.ok) {
-          dlCount.textContent = 'Direct';
-          return;
-        }
+        if (!res.ok) return;
         const releases = await res.json();
-        if (!Array.isArray(releases) || releases.length === 0) {
-          dlCount.textContent = 'Direct';
-          return;
-        }
+        if (!Array.isArray(releases) || releases.length === 0) return;
 
         let totalDownloads = 0;
         let latestApk = null;
@@ -173,8 +173,10 @@
           }
         }
 
+        const formattedCount = totalDownloads.toLocaleString('en-US');
         verText.textContent = latestTag;
-        dlCount.textContent = totalDownloads > 0 ? totalDownloads.toLocaleString('en-US') : 'Direct';
+        dlCount.textContent = formattedCount;
+        localStorage.setItem(cacheKey, formattedCount);
 
         if (latestApk && latestApk.browser_download_url) {
           btn.href = latestApk.browser_download_url;
@@ -185,7 +187,7 @@
           }
         }
       } catch {
-        dlCount.textContent = 'Direct';
+        // Keep cached or fallback value
       }
     })();
   </script>
