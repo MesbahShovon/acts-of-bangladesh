@@ -82,17 +82,22 @@
       <h1>Acts of Bangladesh</h1>
       <p class="sub">বাংলাদেশের আইন সংগ্রহ</p>
 
-      <a id="downloadBtn" class="dl-btn" href="https://github.com/MesbahShovon/acts-of-bangladesh/releases/latest">
+      <a
+        id="downloadBtn"
+        class="dl-btn"
+        href="https://github.com/MesbahShovon/acts-of-bangladesh/releases/download/v1.0.0/Acts-of-Bangladesh-v1.0.0.apk"
+        download="Acts-of-Bangladesh-v1.0.0.apk"
+      >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span id="downloadLabel">Download APK (Android)</span>
+        <span id="downloadLabel">Download APK (v1.0.0)</span>
       </a>
 
       <div class="meta-row">
         <span>ভার্সন: <strong id="verText">v1.0.0</strong></span>
         <span>•</span>
-        <span>সাইজ: <strong id="sizeText">লোড হচ্ছে...</strong></span>
+        <span>সাইজ: <strong id="sizeText">45.1 MB</strong></span>
         <span>•</span>
-        <span>মোট ডাউনলোড: <strong id="dlCount">—</strong></span>
+        <span>মোট ডাউনলোড: <strong id="dlCount">0</strong></span>
       </div>
 
       <div class="stats">
@@ -139,16 +144,12 @@
       const dlCount = document.getElementById('dlCount');
 
       try {
-        const res = await fetch(`https://api.github.com/repos/${repo}/releases`, {
+        const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=20`, {
           headers: { Accept: 'application/vnd.github+json' }
         });
-        if (!res.ok) throw new Error('API unavailable');
+        if (!res.ok) return;
         const releases = await res.json();
-        if (!Array.isArray(releases) || releases.length === 0) {
-          sizeText.textContent = 'প্রস্তুত হচ্ছে';
-          dlCount.textContent = '0';
-          return;
-        }
+        if (!Array.isArray(releases) || releases.length === 0) return;
 
         let totalDownloads = 0;
         let latestApk = null;
@@ -158,7 +159,7 @@
           for (const asset of (rel.assets || [])) {
             if (asset.name && asset.name.toLowerCase().endsWith('.apk')) {
               totalDownloads += (asset.download_count || 0);
-              if (!latestApk) {
+              if (!latestApk && asset.browser_download_url) {
                 latestApk = asset;
                 latestTag = rel.tag_name || latestTag;
               }
@@ -169,17 +170,16 @@
         verText.textContent = latestTag;
         dlCount.textContent = totalDownloads.toLocaleString('en-US');
 
-        if (latestApk) {
+        if (latestApk && latestApk.browser_download_url) {
           btn.href = latestApk.browser_download_url;
+          btn.setAttribute('download', latestApk.name || 'Acts-of-Bangladesh.apk');
           label.textContent = `Download APK (${latestTag})`;
-          const mb = (latestApk.size / (1024 * 1024)).toFixed(1);
-          sizeText.textContent = `${mb} MB`;
-        } else {
-          sizeText.textContent = 'APK';
+          if (latestApk.size) {
+            sizeText.textContent = `${(latestApk.size / (1024 * 1024)).toFixed(1)} MB`;
+          }
         }
       } catch {
-        sizeText.textContent = 'Android APK';
-        dlCount.textContent = 'Live';
+        // Keep direct APK download link intact
       }
     })();
   </script>
