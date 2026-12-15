@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acts of Bangladesh — বাংলাদেশের আইন সংগ্রহ (Offline Android App)</title>
+  <meta name="description" content="বাংলাদেশের ১,২৯৯+ সচল আইন, ৩৭,৪০০+ ধারা ও ফুটনোট — ১০০% অফলাইন অ্যান্ড্রয়েড অ্যাপ।" />
+  <link rel="icon" type="image/png" href="./app-logo.png" />
+  <style>
+    :root {
+      --bg: #090b0e; --surface: #12151b; --surface-2: #181c24;
+      --border: #252b36; --ink: #f3f4f6; --muted: #9ca3af;
+      --accent: #10b981; --accent-dark: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      background: radial-gradient(circle at top, #131b18 0%, var(--bg) 48%);
+      color: var(--ink); min-height: 100vh; line-height: 1.6; padding: 28px 16px 48px;
+    }
+    .wrap { max-width: 540px; margin: 0 auto; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 28px 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .hero { text-align: center; }
+    .logo {
+      width: 92px; height: 92px; border-radius: 22px; background: #0f1115;
+      border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      object-fit: cover; margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(16,185,129,0.14); color: #34d399;
+      border: 1px solid rgba(16,185,129,0.28); border-radius: 999px;
+      padding: 4px 12px; font-size: 12px; font-weight: 600; margin-bottom: 12px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 15px; margin-top: 4px; }
+    .dl-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; margin-top: 22px; padding: 16px 20px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 700;
+      box-shadow: 0 10px 26px rgba(16,185,129,0.28); transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .dl-btn:hover { filter: brightness(1.06); }
+    .dl-btn:active { transform: scale(0.98); }
+    .meta-row {
+      margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 8px 14px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums;
+    }
+    .meta-row strong { color: var(--ink); font-weight: 600; }
+    .stats { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 8px; text-align: center;
+    }
+    .stat-num { font-size: 17px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .section {
+      margin-top: 18px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px 20px;
+    }
+    .section h2 { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+    ul, ol { padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+    li { margin-bottom: 7px; }
+    li strong { color: var(--ink); }
+    footer { margin-top: 24px; text-align: center; font-size: 12px; color: var(--muted); }
+    footer strong { color: var(--ink); }
+    footer a { color: #34d399; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card hero">
+      <img src="./app-logo.png" alt="Acts of Bangladesh Logo" class="logo" />
+      <div>
+        <span class="badge"><span class="dot"></span>১০০% অফলাইন • ফ্রি অ্যান্ড্রয়েড অ্যাপ</span>
+      </div>
+      <h1>Acts of Bangladesh</h1>
+      <p class="sub">বাংলাদেশের আইন সংগ্রহ</p>
+
+      <a id="downloadBtn" class="dl-btn" href="https://github.com/MesbahShovon/acts-of-bangladesh/releases/latest">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span id="downloadLabel">Download APK (Android)</span>
+      </a>
+
+      <div class="meta-row">
+        <span>ভার্সন: <strong id="verText">v1.0.0</strong></span>
+        <span>•</span>
+        <span>সাইজ: <strong id="sizeText">লোড হচ্ছে...</strong></span>
+        <span>•</span>
+        <span>মোট ডাউনলোড: <strong id="dlCount">—</strong></span>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-num">১,২৯৯</div><div class="stat-lbl">সচল আইন</div></div>
+        <div class="stat"><div class="stat-num">৩৭,৪৪৭</div><div class="stat-lbl">ধারা ও অনুচ্ছেদ</div></div>
+        <div class="stat"><div class="stat-num">১০,৮৪৪</div><div class="stat-lbl">সংশোধনী ফুটনোট</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>কী কী সুবিধা থাকছে</h2>
+      <ul>
+        <li><strong>সম্পূর্ণ অফলাইন:</strong> একবার ইনস্টল করলেই ইন্টারনেট ছাড়া সব আইন ও ধারা পড়া এবং সার্চ করা যাবে।</li>
+        <li><strong>দ্রুত বাংলা ও ইংরেজি সার্চ:</strong> আইনের নাম, সংক্ষিপ্ত নাম (যেমন CPC 115) বা বাংলা শব্দ লিখে মুহূর্তেই ধারা খুঁজুন।</li>
+        <li><strong>কিউরেটেড কালেকশন:</strong> Favorites, Bar Council, BJS এবং Banking আইনগুলো আলাদাভাবে সাজানো।</li>
+        <li><strong>পড়ার স্বাচ্ছন্দ্য:</strong> Light, Sepia ও OLED Dark থিম, বাংলা ফন্ট পরিবর্তন, বুকমার্ক, নোট ও অফলাইন ব্যাকআপ।</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>কীভাবে ইনস্টল করবেন (Android)</h2>
+      <ol>
+        <li>ওপরের <strong>Download APK</strong> বাটনে ট্যাপ করে ফাইলটি ডাউনলোড করুন।</li>
+        <li>ফাইলটি ওপেন করলে <strong>Install unknown apps</strong> অনুমতি চাইলে <strong>Allow / Settings</strong> থেকে চালু করে দিন।</li>
+        <li>ইনস্টল শেষ হলেই ইন্টারনেট ছাড়া ব্যবহার শুরু করুন।</li>
+      </ol>
+    </section>
+
+    <footer>
+      <p>Crafted by <strong>Mesbah Shovon</strong> <span style="color:#10b981">×</span> <strong>Gemini</strong></p>
+      <p style="margin-top:6px;">
+        <a href="https://github.com/MesbahShovon/acts-of-bangladesh/releases" target="_blank" rel="noopener">All Releases &amp; Changelog</a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (async function () {
+      const repo = 'MesbahShovon/acts-of-bangladesh';
+      const btn = document.getElementById('downloadBtn');
+      const label = document.getElementById('downloadLabel');
+      const verText = document.getElementById('verText');
+      const sizeText = document.getElementById('sizeText');
+      const dlCount = document.getElementById('dlCount');
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/releases`, {
+          headers: { Accept: 'application/vnd.github+json' }
+        });
+        if (!res.ok) throw new Error('API unavailable');
+        const releases = await res.json();
+        if (!Array.isArray(releases) || releases.length === 0) {
+          sizeText.textContent = 'প্রস্তুত হচ্ছে';
+          dlCount.textContent = '0';
+          return;
+        }
+
+        let totalDownloads = 0;
+        let latestApk = null;
+        let latestTag = releases[0].tag_name || 'v1.0.0';
+
+        for (const rel of releases) {
+          for (const asset of (rel.assets || [])) {
+            if (asset.name && asset.name.toLowerCase().endsWith('.apk')) {
+              totalDownloads += (asset.download_count || 0);
+              if (!latestApk) {
+                latestApk = asset;
+                latestTag = rel.tag_name || latestTag;
+              }
+            }
+          }
+        }
+
+        verText.textContent = latestTag;
+        dlCount.textContent = totalDownloads.toLocaleString('en-US');
+
+        if (latestApk) {
+          btn.href = latestApk.browser_download_url;
+          label.textContent = `Download APK (${latestTag})`;
+          const mb = (latestApk.size / (1024 * 1024)).toFixed(1);
+          sizeText.textContent = `${mb} MB`;
+        } else {
+          sizeText.textContent = 'APK';
+        }
+      } catch {
+        sizeText.textContent = 'Android APK';
+        dlCount.textContent = 'Live';
+      }
+    })();
+  </script>
+</body>
+</html>
