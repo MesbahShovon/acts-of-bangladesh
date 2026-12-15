@@ -147,9 +147,15 @@
         const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=20`, {
           headers: { Accept: 'application/vnd.github+json' }
         });
-        if (!res.ok) return;
+        if (!res.ok) {
+          dlCount.textContent = 'Direct';
+          return;
+        }
         const releases = await res.json();
-        if (!Array.isArray(releases) || releases.length === 0) return;
+        if (!Array.isArray(releases) || releases.length === 0) {
+          dlCount.textContent = 'Direct';
+          return;
+        }
 
         let totalDownloads = 0;
         let latestApk = null;
@@ -168,7 +174,7 @@
         }
 
         verText.textContent = latestTag;
-        dlCount.textContent = totalDownloads.toLocaleString('en-US');
+        dlCount.textContent = totalDownloads > 0 ? totalDownloads.toLocaleString('en-US') : 'Direct';
 
         if (latestApk && latestApk.browser_download_url) {
           btn.href = latestApk.browser_download_url;
@@ -179,7 +185,7 @@
           }
         }
       } catch {
-        // Keep direct APK download link intact
+        dlCount.textContent = 'Direct';
       }
     })();
   </script>
